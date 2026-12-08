@@ -13,6 +13,7 @@
 
 # 二进制
 *.docx binary
+*.pptx binary
 *.pdf  binary
 *.mp4  binary
 *.png  binary

@@ -1,8 +1,11 @@
 #!/bin/bash
-# 01　把三份补丁打到基线版本的源码上
+# 01　把三份累积补丁打到基线版本的源码上
 #
-# 前置：XiangShan / NEMU 处于 README 中记录的基线提交
+# 前置：XiangShan / yunsuan / NEMU 处于 README 中记录的基线提交
 # 用法：bash scripts/01-apply-patches.sh
+#
+# 三份都是累积补丁，打完即为选拔赛最终代码（含 VdotReduction.scala 与 NEMU e16），
+# 不需要再叠加任何增量补丁。详见 src/patches/README.md。
 
 set -e
 

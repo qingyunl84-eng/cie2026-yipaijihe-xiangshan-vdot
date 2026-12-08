@@ -66,8 +66,8 @@ for (int i = 0; i < N; i++)
 │   └── docx/
 ├── video/                四个讲解录屏
 ├── src/
-│   ├── patches/          初赛补丁（XiangShan / YunSuan / NEMU）与选拔赛 e16 增量补丁
-│   ├── rtl/              选拔赛最终 RTL：VIMacU.scala、VdotReduction.scala
+│   ├── patches/          三份累积补丁，一次打到选拔赛最终版本；初赛/ 为历史版本
+│   ├── rtl/              选拔赛最终 RTL 快照：VIMacU.scala、VdotReduction.scala
 │   ├── ppa/              28 nm 四方案 PPA 评估顶层 VdotPPALab.scala
 │   ├── apps/             十一个 nexus-am 测试程序
 │   ├── configs/          NEMU 构建配置
@@ -80,10 +80,9 @@ for (int i = 0; i < N; i++)
     └── 选拔赛复现结果/    e16 功能、e16 加速比与两项 e8 回归的参考输出
 ```
 
-`src/rtl/` 下是选拔赛的最终源文件，直接覆盖到香山
-`src/main/scala/xiangshan/backend/fu/wrapper/` 即可。
-`src/patches/*-e16.patch` 是相对初赛已合入状态的增量 diff，仅供审查对照——
-它假设 `VdotReduction.scala` 已抽离存在，叠加到未打初赛补丁的树上会冲突。
+`src/patches/` 下三份补丁都是**累积补丁**，直接作用于第四节的基线提交，
+打完即为选拔赛最终代码，不需要再叠加增量。补丁已在全新基线树上验证过：
+`git apply` 全部 clean，产物与 `src/rtl/` 快照逐字节一致。详见 `src/patches/README.md`。
 
 ---
 
@@ -113,11 +112,10 @@ export NOOP_HOME=$HOME/xs-env/XiangShan
 
 ## 五、复现
 
-脚本按顺序执行即可。前两步只做一次，其余可重复。
-第 1～4 步复现初赛 `e8` 结果，第 5 步复现选拔赛 `e16` 结果。
+脚本按顺序执行即可。第 1、2 步只做一次，其余可重复。
 
 ```bash
-# 1. 打补丁（要求源码处于上表的基线提交）
+# 1. 打补丁（三份累积补丁，打完即为选拔赛最终代码）
 bash scripts/01-apply-patches.sh
 
 # 2. 编译 NEMU 参考模型与 RTL 仿真器（emu 单核构建约 30 分钟以上）
@@ -129,24 +127,13 @@ bash scripts/03-run-cosim.sh
 # 4. 延迟测量
 bash scripts/04-run-bench.sh
 
-# 5. 选拔赛 e16 协同仿真与加速比（需先完成下面的 RTL/NEMU 升级并重编 emu）
+# 5. 选拔赛 e16 协同仿真与加速比
 bash scripts/05-run-e16.sh
 ```
 
-第 5 步之前要把源码升级到选拔赛版本：
-
-```bash
-# 覆盖最终 RTL（两个文件）
-cp src/rtl/VIMacU.scala src/rtl/VdotReduction.scala \
-   "$NOOP_HOME"/src/main/scala/xiangshan/backend/fu/wrapper/
-
-# 应用 NEMU e16 增量补丁（在初赛补丁之上）
-git -C "$NEMU_HOME" apply /path/to/repo/src/patches/nemu-vdot-e16.patch
-
-# 重编 NEMU 参考库与香山 emu
-make -C "$NEMU_HOME" -j4
-make -C "$NOOP_HOME" -j4 emu
-```
+第 1 步打完补丁就已经是选拔赛版本——包含新建的 `VdotReduction.scala` 与 NEMU 的
+`e16` 路径，**不需要再覆盖文件或叠加任何增量补丁**；第 2 步编出的 emu 同时支持
+`e8` 与 `e16`。因此第 3、4 步测的是新 RTL 上的 `e8` 回归，结果应与初赛一致。
 
 第三步的四个测试覆盖：vdot 正例、vdot 边界（8 个用例）、基线组合（5 个用例）、
 双实现一致性。通过时每轮都以 `Difftest enabled` 开始、`HIT GOOD TRAP` 结束。

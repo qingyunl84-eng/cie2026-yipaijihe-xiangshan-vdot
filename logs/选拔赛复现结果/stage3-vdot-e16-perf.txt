@@ -1,0 +1,25 @@
+﻿emu compiled at Dec  6 2026, 15:12:51
+Using simulated 32768B flash
+Using simulated 8386560MB RAM
+The image is /home/answer/xs-env/nexus-am/apps/stage3-vdot-e16-perf/build/stage3-vdot-e16-perf-riscv64-xs.bin
+The reference model is /home/answer/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+stage3 vdot e16 latency (RAW dependency chain)
+LOOP_N=256  SAMPLES=4
+
+latency (e16, cycles/iter)
+  vdot_e16        6.72
+  vmul_e16        6.72
+  baseline_e16    28.83
+  speedup_e16     4.29
+
+crosscheck (e16)
+  move_e16        5.72
+  baseline_e16_mv 34.77
+  baseline_net    29.05
+
+done
+[0m[35mCore-0 instrCnt = 45806, cycleCnt = 155455, IPC = 0.294658
+[0m[34mSeed=0 Guest cycle spent: 155459 (this will be different from cycleCnt if emu loads a snapshot)
+[0m[34mHost time spent: 328120ms
+[0mc.l3cacheOpt.slices_0.mshrAlloc: mshr_latency_max,                    0

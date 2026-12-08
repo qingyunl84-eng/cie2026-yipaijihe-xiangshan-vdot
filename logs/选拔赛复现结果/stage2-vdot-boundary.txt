@@ -1,0 +1,28 @@
+﻿emu compiled at Dec  6 2026, 15:12:51
+Using simulated 32768B flash
+Using simulated 8386560MB RAM
+The image is /home/answer/xs-env/nexus-am/apps/stage2-vdot-boundary/build/stage2-vdot-boundary-riscv64-xs.bin
+The reference model is /home/answer/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+stage2 boundary vdot test start
+case zero: result = 0, expected 0
+PASS: zero and upper bits zero
+case zero-left: result = 0, expected 0
+PASS: zero-left and upper bits zero
+case zero-right: result = 0, expected 0
+PASS: zero-right and upper bits zero
+case max-max: result = 129032, expected 129032
+PASS: max-max and upper bits zero
+case min-min: result = 131072, expected 131072
+PASS: min-min and upper bits zero
+case min-max: result = -130048, expected -130048
+PASS: min-max and upper bits zero
+case max-min: result = -130048, expected -130048
+PASS: max-min and upper bits zero
+case cancel: result = 0, expected 0
+PASS: cancel and upper bits zero
+PASS: vdot.vv boundary all cases
+[0m[35mCore-0 instrCnt = 23956, cycleCnt = 78611, IPC = 0.304741
+[0m[34mSeed=0 Guest cycle spent: 78615 (this will be different from cycleCnt if emu loads a snapshot)
+[0m[34mHost time spent: 165721ms
+[0mc.l3cacheOpt.slices_0.mshrAlloc: mshr_latency_max,                    0

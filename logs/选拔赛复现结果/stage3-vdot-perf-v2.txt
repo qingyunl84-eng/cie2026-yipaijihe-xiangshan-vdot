@@ -1,0 +1,45 @@
+﻿emu compiled at Dec  6 2026, 15:12:51
+Using simulated 32768B flash
+Using simulated 8386560MB RAM
+The image is /home/answer/xs-env/nexus-am/apps/stage3-vdot-perf-v2/build/stage3-vdot-perf-v2-riscv64-xs.bin
+The reference model is /home/answer/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+stage3 vdot latency
+LOOP_N=256  SAMPLES=4
+
+legacy
+  empty           59
+  vdot            76
+  baseline        90
+  ratio_end       1.18
+  vdot_net        17
+  base_net        31
+  ratio_net       1.82
+
+boundary
+  csr_only        2
+  fence           57
+
+single
+  single_mv       4
+  single_vdot     3
+  delta           -1
+
+latency
+  vdot            6.72
+  baseline        20.81
+  speedup         3.09
+
+crosscheck
+  move            5.74
+  baseline_mv     26.70
+  baseline_nored  12.72
+  baseline_net    20.96
+  reduce          13.98
+  multiply        6.98
+
+done
+[0m[35mCore-0 instrCnt = 58557, cycleCnt = 176224, IPC = 0.332287
+[0m[34mSeed=0 Guest cycle spent: 176228 (this will be different from cycleCnt if emu loads a snapshot)
+[0m[34mHost time spent: 377612ms
+[0mc.l3cacheOpt.slices_0.mshrAlloc: mshr_latency_max,                    0
